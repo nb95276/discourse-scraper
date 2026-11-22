@@ -30,6 +30,9 @@ Discourse 默认首包通常只返回前 20 楼。要获取长帖的全部内容
 3. **楼层游标机制**：
    `GET /t/{topic_id}/{post_number}.json`（从某个楼层编号向后加载）。
 
+### 1.3 核对每楼点赞数
+读取同一个主题 JSON 接口的 `post_stream.posts[].actions_summary`，找到 `id == 2` 的条目并取 `count`。缺少该条目或计数时，再用楼层的 `like_count`。Linux DO 的楼层通常没有独立的 `like_count`，直接读它会让导出结果全变成 0。整理高赞回复时先排除主楼，按楼层赞数降序排列。
+
 ---
 
 ## 2. 高防护对抗三大要点（以 linux.do 为例）

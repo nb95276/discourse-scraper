@@ -111,7 +111,11 @@ class DiscourseScraper:
                         "username": p.get("username", "Unknown"),
                         "name": p.get("name", ""),
                         "reply_to": p.get("reply_to_post_number"),
-                        "like_count": p.get("like_count", 0),
+                        "like_count": next(
+                            (action["count"] for action in p.get("actions_summary", [])
+                             if action.get("id") == 2 and "count" in action),
+                            p.get("like_count", 0),
+                        ),
                         "created_at": p.get("created_at", ""),
                         "raw_html": cooked,
                         "text": text_content
